@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prime Market</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Tableau de bord Prime Market</h1>
+    <div id="resultat">Chargement de tes données...</div>
+
+    <script>
+        const SUPABASE_URL = 'https://skbitzscjwhsryayzypx.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_u7CfPzgsEAORKRgs5gEZMw_qrCA7DgH';
+        
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function chargerDonnees() {
+            const { data, error } = await supabase.from('utilisateurs').select('*');
+            if (error) {
+                document.getElementById('resultat').innerText = "Erreur : " + error.message;
+            } else {
+                document.getElementById('resultat').innerHTML = data && data.length > 0 
+                    ? data.map(u => `<p>Email: ${u.email} | Crédits: ${u.credits}</p>`).join('')
+                    : "La table est vide.";
+            }
+        }
+        chargerDonnees();
+    </script>
+</body>
+</html>
