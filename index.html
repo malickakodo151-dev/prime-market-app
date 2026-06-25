@@ -2,30 +2,48 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Prime Market</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Market | Services & Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-dark: #0f172a; --card-bg: #1e293b; --accent: #8b5cf6; --text: #f8fafc; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-dark); color: var(--text); padding: 2rem; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h2 { color: var(--accent); margin-top: 2rem; }
+        .card { background: var(--card-bg); padding: 1.5rem; border-radius: 1rem; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #334155; padding: 1rem; text-align: left; }
+        .contact-info { margin-top: 2rem; padding: 1rem; border-left: 4px solid var(--accent); background: #1e293b; }
+        a { color: var(--accent); text-decoration: none; }
+    </style>
 </head>
 <body>
-    <h1>Tableau de bord Prime Market</h1>
-    <div id="resultat">Chargement de tes données...</div>
+    <div class="container">
+        <h1>Prime Market</h1>
 
-    <script>
-        const SUPABASE_URL = 'https://skbitzscjwhsryayzypx.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_u7CfPzgsEAORKRgs5gEZMw_qrCA7DgH';
-        
-        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        <h2>Nos Services</h2>
+        <div class="card">
+            <ul>
+                <li><strong>Création de Boutiques Digitales :</strong> Mise en place complète de votre boutique en ligne[span_1](start_span)[span_1](end_span).</li>
+                <li><strong>Génération de Vidéos :</strong> Production automatisée de contenu pour vos réseaux sociaux[span_2](start_span)[span_2](end_span).</li>
+                <li><strong>Gestion de Contenu :</strong> Automatisation de votre présence digitale[span_3](start_span)[span_3](end_span).</li>
+            </ul>
+        </div>
 
-        async function chargerDonnees() {
-            const { data, error } = await supabase.from('utilisateurs').select('*');
-            if (error) {
-                document.getElementById('resultat').innerText = "Erreur : " + error.message;
-            } else {
-                document.getElementById('resultat').innerHTML = data && data.length > 0 
-                    ? data.map(u => `<p>Email: ${u.email} | Crédits: ${u.credits}</p>`).join('')
-                    : "La table est vide.";
-            }
-        }
-        chargerDonnees();
-    </script>
+        <h2>Moyens de Paiement</h2>
+        <table>
+            <tr><th>Méthode</th><th>Description</th></tr>
+            <tr><td>Mobile Money (MTN/Moov)</td><td>Paiement rapide via CinetPay/Fedapay[span_4](start_span)[span_4](end_span).</td></tr>
+            <tr><td>Cartes Bancaires</td><td>Paiement sécurisé international[span_5](start_span)[span_5](end_span).</td></tr>
+            <tr><td>Virement Bancaire</td><td>Pour les services Premium et Pro[span_6](start_span)[span_6](end_span).</td></tr>
+        </table>
+
+        <h2>Contact & Support</h2>
+        <div class="contact-info">
+            <p>En cas de problème, nous sommes là pour vous aider :</p>
+            <p><strong>WhatsApp :</strong> <a href="https://wa.me/2290166080363">+229 0166080363</a>[span_7](start_span)[span_7](end_span)</p>
+            <p><strong>Email :</strong> <a href="mailto:Beatplug85@gmail.com">Beatplug85@gmail.com</a> / <a href="mailto:Malickakodo151@gmail.com">Malickakodo151@gmail.com</a>[span_8](start_span)[span_8](end_span)</p>
+        </div>
+    </div>
 </body>
 </html>
